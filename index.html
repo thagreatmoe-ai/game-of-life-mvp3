@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="icon" href="icon-192.png"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<meta name="theme-color" content="#0f1116"/>
+<title>GoL — Productive Skin</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="title" id="screenTitle">Today</div>
+  </div>
+
+  <!-- TODAY -->
+  <div id="Today" class="section active">
+    <div class="calendar" id="calendarStrip"></div>
+    <div class="segment">
+      <div class="seg active">All Day</div>
+      <div class="seg">Morning</div>
+      <div class="seg">Afternoon</div>
+      <div class="seg">Evening</div>
+    </div>
+    <div class="content" id="todayContent"></div>
+  </div>
+
+  <!-- CHALLENGES -->
+  <div id="Challenges" class="section">
+    <div class="content" id="challengesContent"></div>
+  </div>
+
+  <!-- STATS -->
+  <div id="Stats" class="section">
+    <div class="content">
+      <div class="card">
+        <div class="row"><div style="font-weight:700">Productivity</div><div class="right small"><a href="#" style="color:#9bbcff">Show More</a></div></div>
+        <div class="chart" id="ringChart"></div>
+        <div class="small">Current productivity is based on tasks completed vs. total in the last 7 days.</div>
+      </div>
+      <div class="card">
+        <div class="row"><div style="font-weight:700">Streaks</div></div>
+        <div class="chart" id="streakChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLORE -->
+  <div id="Explore" class="section">
+    <div class="content" id="exploreFeed"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="Profile" class="section">
+    <div class="content">
+      <div class="card">
+        <div class="row">
+          <img src="icon-192.png" width="48" height="48" style="border-radius:12px"/>
+          <div>
+            <div style="font-weight:700">Mohammed</div>
+            <div class="small" id="profileStats">Lvl 1 • 0 XP • 0 tokens</div>
+          </div>
+          <div class="right badge" id="dateBadge"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><div style="font-weight:700">Appearance</div></div>
+        <div class="row">
+          <label class="small">Accent
+            <select id="accentPick" class="input">
+              <option value="#4CA3FF">Blue</option>
+              <option value="#FF8B3D">Orange</option>
+              <option value="#7EE081">Green</option>
+              <option value="#B97CFF">Purple</option>
+            </select>
+          </label>
+          <label class="small">Radius
+            <select id="radiusPick" class="input">
+              <option>14px</option><option selected>18px</option><option>22px</option><option>26px</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><div style="font-weight:700">Weekly/Monthly Auto Finalize</div></div>
+        <div class="row">
+          <label class="small">Auto Week <input id="autoWeek" type="checkbox" class="toggle"/></label>
+          <label class="small">Auto Month <input id="autoMonth" type="checkbox" class="toggle"/></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><button class="button" id="exportBtn">Export JSON</button>
+          <input type="file" id="importFile" accept="application/json" class="input"/></div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="bbar">
+    <div class="bbtn active" data-nav="Today">Today</div>
+    <div class="bbtn" data-nav="Challenges">Challenges</div>
+    <div class="fab" id="fab">+</div>
+    <div class="bbtn" data-nav="Stats">Stats</div>
+    <div class="bbtn" data-nav="Explore">Explore</div>
+    <div class="bbtn" data-nav="Profile">Profile</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}</script>
+</body>
+</html>
